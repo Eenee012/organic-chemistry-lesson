@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Органик урвалын механизм - 12-р анги</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering chemical equations elegantly -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Навигаци -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-flask text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900">EduMN Интерактив</h1>
+                    <p class="text-xs text-slate-500">Органик хими - 12-р анги</p>
+                </div>
+            </div>
+            <div class="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-100">
+                Сэдэв: Урвалын механизм
+            </div>
+        </div>
+    </header>
+
+    <!-- Үндсэн агуулга -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Нүүр хэсэг / Танилцуулга -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 rounded-2xl p-6 md:p-10 text-white shadow-lg mb-8">
+            <span class="bg-blue-500 text-xs font-bold uppercase px-2.5 py-1 rounded-md">Цахим лаборатори</span>
+            <h2 class="text-2xl md:text-4xl font-bold mt-4 mb-2">Органик урвалын механизм</h2>
+            <p class="text-blue-100 max-w-2xl text-sm md:text-base">
+                Ковалент холбоо хэрхэн тасардаг вэ? Нуклеофил болон электрофил гэж юу вэ? 
+                Энэхүү интерактив хичээлээр урвалын механизмыг хөдөлгөөнт дүрслэлээр харж, өөрийгөө сориорой.
+            </p>
+        </div>
+
+        <!-- Сэдвийн цэснүүд -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Зүүн талын цэс болон Онол (1/3 хэмжээтэй) -->
+            <div class="space-y-6 lg:col-span-1">
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-lg text-slate-900 mb-4 border-b pb-2 flex items-center">
+                        <i class="fa-solid fa-book-open text-blue-600 mr-2"></i> Хичээлийн хөтөлбөр
+                    </h3>
+                    <div class="space-y-2">
+                        <button onclick="switchTab('theory-1')" id="btn-theory-1" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition duration-200 bg-blue-50 text-blue-700 border-l-4 border-blue-600">
+                            1. Холбооны тасралт & Карбокатион
+                        </button>
+                        <button onclick="switchTab('theory-2')" id="btn-theory-2" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-50 text-slate-600">
+                            2. Реагентийн ангилал
+                        </button>
+                        <button onclick="switchTab('theory-3')" id="btn-theory-3" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-50 text-slate-600">
+                            3. Механизмын ангилалууд
+                        </button>
+                        <button onclick="switchTab('simulation')" id="btn-simulation" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-50 text-slate-600">
+                            4. Интерактив симуляци
+                        </button>
+                        <button onclick="switchTab('quiz')" id="btn-quiz" class="tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition duration-200 hover:bg-slate-50 text-slate-600">
+                            5. Өөрийгөө сорих тест
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Туслах зөвлөмж -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+                    <h4 class="font-bold text-amber-800 text-sm flex items-center mb-2">
+                        <i class="fa-solid fa-lightbulb mr-2 text-amber-600"></i> Багшийн зөвлөгөө:
+                    </h4>
+                    <p class="text-xs text-amber-700 leading-relaxed">
+                        Органик урвалын механизмыг ойлгохын тулд электроны хос хаашаа шилжиж байгааг харуулсан "муруй сумыг" сайтар ажиглаарай. Сум нь үргэлж электрон ихтэй газраас (нуклеофил) электрон багатай газар руу (электрофил) чиглэдэг.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Баруун талын Интерактив хэсэг (2/3 хэмжээтэй) -->
+            <div class="lg:col-span-2">
+                
+                <!-- TAB 1: Ковалент холбооны тасралт -->
+                <div id="tab-theory-1" class="tab-content bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 border-b pb-3 flex justify-between items-center">
+                        <span>1. Ковалент холбооны тасралт ба Карбокатион</span>
+                        <span class="text-xs bg-blue-100 text-blue-800 py-1 px-2.5 rounded-full">Онол</span>
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Органик химийн урвал явагдах явцад хуучин холбоо тасарч, шинэ ковалент холбоо үүсдэг. Химийн холбоо тасрах үндсэн хоёр зам байдаг:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded">Гемолитик (Тэгш) тасралт</span>
+                            <h4 class="font-bold text-slate-800 mt-2 mb-1 text-sm">Радикал үүсэх урвал</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">Холбоо үүсгэж байсан дундын хос электрон хоёр атомд нэг нэгээрээ тэгш хуваарилагдаж тасарна. Идэвхтэй сондгой электронтой <strong>чөлөөт радикал</strong> үүснэ.</p>
+                            <div class="bg-white p-2 rounded border text-center font-mono text-xs text-slate-700">
+                                A—B &rarr; A&bull; + &bull;B
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <span class="bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded">Гетеролитик (Тэгш бус) тасралт</span>
+                            <h4 class="font-bold text-slate-800 mt-2 mb-1 text-sm">Ионт урвал</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">Дундын хос электрон илүү цахилгаан сөрөг чанартай нэг атомд нь бүрэн шилжиж тасарна. Цэнэгтэй бөөмс болох <strong>катион</strong> ба <strong>анион</strong> үүснэ.</p>
+                            <div class="bg-white p-2 rounded border text-center font-mono text-xs text-slate-700">
+                                A—B &rarr; A<sup>+</sup> + :B<sup>-</sup>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карбокатионы тогтвортой байдлын тухай маш чухал онол -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mt-4 space-y-3">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center">
+                            <i class="fa-solid fa-chart-line text-blue-600 mr-2"></i> Карбокатионы тогтвортой байдал (ЭЕШ-д маш чухал)
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Нүүрстөрөгчийн атом дээрээ эерэг цэнэг агуулсан ($C^+$) завсрын идэвхтэй бөөмийг <strong>карбокатион</strong> гэнэ. Карбокатионд холбогдсон алкилын бүлэг (алкил бүлэг нь электрон түлхэх $+I$ индукцийн нөлөөтэй) олон байх тусмаа эерэг цэнэгийг саармагжуулж, бөөмийг тогтвортой болгодог.
+                        </p>
+                        <div class="p-3 bg-white border border-slate-200 rounded-lg text-center text-xs font-semibold text-slate-700">
+                            Анхдагч ($CH_3-CH_2^+$) &lt; Хоёрдогч ($(CH_3)_2CH^+$) &lt; Гуравдагч ($(CH_3)_3C^+$)
+                        </div>
+                        <p class="text-[11px] text-indigo-700 italic text-center">
+                            * Гуравдагч карбокатион нь хамгийн тогтвортой тул $S_N1$ механизмаар давамгайлж явагддаг.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="switchTab('theory-2')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            Дараах: Реагентийн ангилал &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Реагентийн ангилал -->
+                <div id="tab-theory-2" class="tab-content hidden bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 border-b pb-3 flex justify-between items-center">
+                        <span>2. Реагентийн ангилал</span>
+                        <span class="text-xs bg-blue-100 text-blue-800 py-1 px-2.5 rounded-full">Онол</span>
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Органик урвалд орж буй дайрагч хэсгүүдийг тэдгээрийн электроныг өөртөө татах болон өгөх чадвар дээр үндэслэн ангилдаг.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Нуклеофил -->
+                        <div class="flex items-start space-x-3 p-4 border border-blue-100 rounded-xl bg-blue-50/50">
+                            <div class="bg-blue-600 text-white p-2 rounded-lg mt-1 text-xs">
+                                <i class="fa-solid fa-circle-minus"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-blue-900 text-base">Нуклеофил реагент ($Nu^-$ эсвэл $Nu$)</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    <strong>"Цөмд дуртай"</strong> буюу электрон илүүдэлтэй, хуваарилагдаагүй электроны хос бүхий донор хэсэг. Тэд органик молекулын электрон дутмаг, эерэг хэсгийг дайрдаг.
+                                </p>
+                                <div class="mt-2 text-xs flex flex-wrap gap-2">
+                                    <span class="bg-white border px-2 py-0.5 rounded text-blue-700 font-mono">Сөрөг ионууд: $OH^-$, $Cl^-$, $CN^-$</span>
+                                    <span class="bg-white border px-2 py-0.5 rounded text-blue-700 font-mono">Саармаг молекул: $H_2O$, $NH_3$</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Электрофил -->
+                        <div class="flex items-start space-x-3 p-4 border border-red-100 rounded-xl bg-red-50/50">
+                            <div class="bg-red-600 text-white p-2 rounded-lg mt-1 text-xs">
+                                <i class="fa-solid fa-circle-plus"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-red-900 text-base">Электрофил реагент ($E^+$ эсвэл $E$)</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    <strong>"Электронд дуртай"</strong> буюу электрон дутмаг, хоосон орбиталтай акцептор хэсэг. Тэд органик молекулын электрон ихтэй хэсгийг (жишээлбэл, давхар холбооны $\pi$-электроныг) дайрдаг.
+                                </p>
+                                <div class="mt-2 text-xs flex flex-wrap gap-2">
+                                    <span class="bg-white border px-2 py-0.5 rounded text-red-700 font-mono">Эерэг ионууд: $H^+$, $Br^+$, $NO_2^+$</span>
+                                    <span class="bg-white border px-2 py-0.5 rounded text-red-700 font-mono">Льюисийн хүчлүүд: $AlCl_3$, $BF_3$</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Радикал -->
+                        <div class="flex items-start space-x-3 p-4 border border-emerald-100 rounded-xl bg-emerald-50/50">
+                            <div class="bg-emerald-600 text-white p-2 rounded-lg mt-1 text-xs">
+                                <i class="fa-solid fa-bahai"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-900 text-base">Чөлөөт радикал ($R^\bullet$)</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    Хослоогүй ганц электрон бүхий маш идэвхтэй, саармаг бөөм. Гэрэл эсвэл өндөр температурын нөлөөгөөр үүснэ.
+                                </p>
+                                <div class="mt-2 text-xs flex flex-wrap gap-2">
+                                    <span class="bg-white border px-2 py-0.5 rounded text-emerald-700 font-mono">Жишээ: $Cl^\bullet$, $CH_3^\bullet$, $H^\bullet$</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="switchTab('theory-1')" class="border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            &larr; Өмнөх
+                        </button>
+                        <button onclick="switchTab('theory-3')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            Дараах: Механизмын ангилал &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Механизмын ангилалууд -->
+                <div id="tab-theory-3" class="tab-content hidden bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 border-b pb-3 flex justify-between items-center">
+                        <span>3. Механизмын ангилал ба жишээнүүд</span>
+                        <span class="text-xs bg-indigo-100 text-indigo-800 py-1 px-2.5 rounded-full">Гүнзгийрүүлсэн</span>
+                    </h3>
+                    
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Органик химид явагддаг үндсэн урвалуудыг тэдгээрийн механизмоор нь дараах байдлаар ангилдаг.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- S_N Нуклеофил халалцах -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center">
+                                <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded mr-2 font-mono">S<sub>N</sub></span>
+                                Нуклеофил халалцах урвал (Substitution Nucleophilic)
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Галогеналкан, спиртийн урвалууд ихэвчлэн энэ механизмаар явагдана. Сөрөг цэнэгтэй нуклеофил ($OH^-$ гэх мэт) өөр нэг электроныг өөртөө татсан атомыг ($Cl^-$ гэх мэт) халан байрладаг.
+                            </p>
+                            <div class="bg-white p-3 rounded-lg text-[11px] text-slate-600 border space-y-1">
+                                <p><strong>$S_N1$ (Мономолекулын):</strong> Эхлээд явах бүлэг салж тогтвортой карбокатион үүснэ. Дараа нь нуклеофил нэгдэнэ. (Гуравдагч галогеналканд түгээмэл).</p>
+                                <p><strong>$S_N2$ (Бимолекулын):</strong> Салах ба шинээр холбоо үүсэх процесс нэгэн зэрэг явагдана. (Анхдагч галогеналканд түгээмэл).</p>
+                            </div>
+                        </div>
+
+                        <!-- Ad_E Электрофил нэгдэх -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center">
+                                <span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded mr-2 font-mono">Ad<sub>E</sub></span>
+                                Электрофил нэгдэх урвал (Addition Electrophilic)
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Алкен, алкины давхар болон гуравсан холбоонд электрофил хэсэг ($H^+$, $Br^+$) довтолж, $\pi$-холбоог задалж нэгддэг механизм.
+                            </p>
+                            <p class="text-xs font-semibold text-indigo-700 bg-indigo-50 p-2.5 rounded-lg border border-indigo-100">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> Марковниковын дүрэм: Устөрөгчөөр илүү баялаг нүүрстөрөгчид электрофил ($H^+$) нь түрүүлж нэгдэнэ.
+                            </p>
+                        </div>
+
+                        <!-- S_E Электрофил халалцах -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center">
+                                <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded mr-2 font-mono">S<sub>E</sub></span>
+                                Электрофил халалцах урвал (Substitution Electrophilic)
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Ароматик нүүрстөрөгчид (Бензолын цагираг) явагддаг үндсэн механизм. Бензолын цагираг нь $\pi$-электроны асар их нягтралтай тул хүчтэй электрофил ($NO_2^+$, $Cl^+$) цагираг дахь устөрөгчийг халан ордог.
+                            </p>
+                        </div>
+
+                        <!-- S_R Радикал халалцах -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center">
+                                <span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded mr-2 font-mono">S<sub>R</sub></span>
+                                Чөлөөт радикалын халалцах урвал (Substitution Radical)
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Алканыг гэрлээр үйлчлэн галогенжуулах (жишээ нь, метаны хлоржилт) урвал энэ механизмаар явагдана. Урвал нь: 1) Эхлэл, 2) Өрнөл, 3) Төгсгөл гэсэн 3 үе шаттай.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="switchTab('theory-2')" class="border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            &larr; Өмнөх
+                        </button>
+                        <button onclick="switchTab('simulation')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            Дараах: Симуляци &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Симуляци -->
+                <div id="tab-simulation" class="tab-content hidden bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h3 class="text-2xl font-bold text-slate-900">4. Урвалын механизмын симуляци</h3>
+                        <div class="flex space-x-2">
+                            <button id="sim-type-sn2" onclick="setSimType('SN2')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white">
+                                S<sub>N</sub>2 Халалцах
+                            </button>
+                            <button id="sim-type-ade" onclick="setSimType('AdE')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                                Ad<sub>E</sub> Нэгдэх
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600">
+                        Доорх интерактив симуляторын <span class="text-emerald-600 font-semibold">"Эхлүүлэх"</span> товчийг дарж электроны шилжилт, ковалент холбоо хэрхэн тасарч, үүсч байгааг ажиглаарай.
+                    </p>
+
+                    <!-- Симуляторын Конвас -->
+                    <div class="canvas-container h-80 w-full flex flex-col justify-between p-4">
+                        <div class="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] px-2 py-1 rounded font-mono">
+                            Төлөв: <span id="sim-status" class="text-green-400">Бэлэн</span>
+                        </div>
+                        
+                        <!-- Хөдөлгөөнт дүрсийн Canvas -->
+                        <canvas id="reactionCanvas" class="w-full h-48 block"></canvas>
+
+                        <!-- Тайлбар хэсэг -->
+                        <div class="bg-slate-900/95 border border-slate-700 p-3 rounded-lg text-xs text-slate-300">
+                            <strong class="text-white block mb-1" id="sim-title">S_N2 механизм: Нуклеофил халалцах урвал</strong>
+                            <p id="sim-desc">Нуклеофил хэсэг (OH-) ар талаас довтолж, нүүрстөрөгчтэй шинэ холбоо үүсгэх зуур Cl- холбоогоо таслан салж байна.</p>
+                        </div>
+                    </div>
+
+                    <!-- Симуляторын удирдлага -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex space-x-2">
+                            <button onclick="startSimulation()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center">
+                                <i class="fa-solid fa-play mr-2"></i> Эхлүүлэх
+                            </button>
+                            <button onclick="pauseSimulation()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center">
+                                <i class="fa-solid fa-pause mr-2"></i> Түр зогсоох
+                            </button>
+                            <button onclick="resetSimulation()" class="bg-slate-600 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center">
+                                <i class="fa-solid fa-arrow-rotate-left mr-2"></i> Шинэчлэх
+                            </button>
+                        </div>
+                        <div class="text-[11px] text-slate-500 font-mono">
+                            Дугуйн хурд: <span class="font-bold">1x</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="switchTab('theory-3')" class="border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            &larr; Өмнөх
+                        </button>
+                        <button onclick="switchTab('quiz')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                            Дараах: Сорил тест &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 5: Тест -->
+                <div id="tab-quiz" class="tab-content hidden bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-900 border-b pb-3">5. Өөрийгөө сорих тест</h3>
+                    <p class="text-sm text-slate-600">
+                        Органик урвалын механизмын талаарх мэдлэгээ шалгаарай. Нийт 4 асуулттай.
+                    </p>
+
+                    <!-- Асуултын контейнер -->
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Асуулт 1 -->
+                        <div class="p-4 border border-slate-200 rounded-xl bg-slate-50/50 space-y-3">
+                            <span class="text-xs font-bold text-blue-600 font-mono">Асуулт 1/4</span>
+                            <h4 class="font-semibold text-slate-800 text-sm">Ковалент холбоо гетеролитик замаар тасрахад ямар хэсэг үүсдэг вэ?</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q1" value="A" class="form-radio text-blue-600">
+                                    <span>А. Чөлөөт радикал</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q1" value="B" class="form-radio text-blue-600">
+                                    <span>Б. Ион (Карбокатион, Карбоанион)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q1" value="C" class="form-radio text-blue-600">
+                                    <span>В. Саармаг молекул</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q1" value="D" class="form-radio text-blue-600">
+                                    <span>Г. Шинэ ковалент холбоо</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Асуулт 2 -->
+                        <div class="p-4 border border-slate-200 rounded-xl bg-slate-50/50 space-y-3">
+                            <span class="text-xs font-bold text-blue-600 font-mono">Асуулт 2/4</span>
+                            <h4 class="font-semibold text-slate-800 text-sm">Дараах хэсгүүдээс аль нь электрофил реагент вэ?</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q2" value="A" class="form-radio text-blue-600">
+                                    <span>А. $OH^-$</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q2" value="B" class="form-radio text-blue-600">
+                                    <span>Б. $NH_3$</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q2" value="C" class="form-radio text-blue-600">
+                                    <span>В. $H^+$</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q2" value="D" class="form-radio text-blue-600">
+                                    <span>Г. $Cl^-$</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Асуулт 3 -->
+                        <div class="p-4 border border-slate-200 rounded-xl bg-slate-50/50 space-y-3">
+                            <span class="text-xs font-bold text-blue-600 font-mono">Асуулт 3/4</span>
+                            <h4 class="font-semibold text-slate-800 text-sm">Муруй сумыг урвалын механизмд ямар зорилгоор ашигладаг вэ?</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q3" value="A" class="form-radio text-blue-600">
+                                    <span>А. Атомын шилжилтийг харуулах</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q3" value="B" class="form-radio text-blue-600">
+                                    <span>Б. Электроны хосын шилжилтийг заах</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q3" value="C" class="form-radio text-blue-600">
+                                    <span>В. Температурын өөрчлөлтийг тэмдэглэх</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q3" value="D" class="form-radio text-blue-600">
+                                    <span>Г. Урвалын хурдыг заах</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Асуулт 4 -->
+                        <div class="p-4 border border-slate-200 rounded-xl bg-slate-50/50 space-y-3">
+                            <span class="text-xs font-bold text-blue-600 font-mono">Асуулт 4/4</span>
+                            <h4 class="font-semibold text-slate-800 text-sm">Алкан гэрлийн үйлчлэлээр галогенжих урвал ямар механизмаар явагддаг вэ?</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q4" value="A" class="form-radio text-blue-600">
+                                    <span>А. Радикал халалцах урвал ($S_R$)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q4" value="B" class="form-radio text-blue-600">
+                                    <span>Б. Электрофил нэгдэх урвал ($Ad_E$)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q4" value="C" class="form-radio text-blue-600">
+                                    <span>В. Нуклеофил халалцах урвал ($S_N$)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-xs">
+                                    <input type="radio" name="q4" value="D" class="form-radio text-blue-600">
+                                    <span>Г. Элиминжих урвал ($E$)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Үр дүн шалгах товч -->
+                    <div class="flex items-center justify-between pt-4 border-t">
+                        <button onclick="checkQuizAnswers()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition">
+                            Хариуг шалгах
+                        </button>
+                        <div id="quiz-result" class="text-sm font-bold text-slate-700 hidden">
+                            Үр дүн: <span id="quiz-score" class="text-blue-600">0/4</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Хөл хэсэг -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 EduMN Цахим сургалтын платформ. Бүх эрх хуулиар хамгаалагдсан.</p>
+            <p class="mt-1">GitHub Pages дээр ажиллахад зориулагдсан интерактив химийн хичээл.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript: Хуудас шилжилт болон Хөдөлгөөнт Симуляци -->
+    <script>
+        // Табуудыг шилжүүлэх функц
+        function switchTab(tabId) {
+            // Бүх контентыг нуух
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Сонгосон контентыг гаргах
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Идэвхтэй товчны стилийг өөрчлөх
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-50', 'text-blue-700', 'border-l-4', 'border-blue-600');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+                activeBtn.classList.add('bg-blue-50', 'text-blue-700', 'border-l-4', 'border-blue-600');
+            }
+
+            // Шинэ таб дахь MathJax томьёог дахин зурах (чухал)
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+
+            // Хэрэв симуляцийн хуудас руу орсон бол Canvas-ийг эхлүүлэх/тохируулах
+            if (tabId === 'simulation') {
+                setTimeout(resizeCanvas, 50);
+            }
+        }
+
+        // --- КАНВАС СИМУЛЯЦИ ---
+        const canvas = document.getElementById('reactionCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let simType = 'SN2'; // 'SN2' эсвэл 'AdE'
+        let isRunning = false;
+        let animationFrameId = null;
+        let progress = 0; // 0-оос 100 хүртэлх хувь
+
+        // Симуляцийн төрлийг солих
+        function setSimType(type) {
+            simType = type;
+            
+            // Товчны стилийг солих
+            const btnSn2 = document.getElementById('sim-type-sn2');
+            const btnAde = document.getElementById('sim-type-ade');
+            const simTitle = document.getElementById('sim-title');
+            const simDesc = document.getElementById('sim-desc');
+
+            if (type === 'SN2') {
+                btnSn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white";
+                btnAde.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+                simTitle.innerText = "S_N2 механизм: Нуклеофил халалцах урвал";
+                simDesc.innerText = "Нуклеофил хэсэг (OH-) ар талаас довтолж, нүүрстөрөгчтэй шинэ холбоо үүсгэх зуур Cl- холбоогоо таслан салж байна.";
+            } else {
+                btnSn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+                btnAde.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-600 text-white";
+                simTitle.innerText = "Ad_E механизм: Электрофил нэгдэх урвал";
+                simDesc.innerText = "Алкенд (давхар холбоонд) электрофил (H+) довтолж карбокатион үүсгэх ба дараа нь нуклеофил (Br-) нэгдэнэ.";
+            }
+
+            resetSimulation();
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = canvas.parentNode.clientHeight - 80; // Тайлбар болон гарчгийн зайг хасах
+            draw();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Симуляци удирдах функцууд
+        function startSimulation() {
+            if (!isRunning) {
+                isRunning = true;
+                document.getElementById('sim-status').innerText = "Явагдаж байна";
+                document.getElementById('sim-status').className = "text-amber-400";
+                animate();
+            }
+        }
+
+        function pauseSimulation() {
+            isRunning = false;
+            document.getElementById('sim-status').innerText = "Түр зогссон";
+            document.getElementById('sim-status').className = "text-slate-400";
+            cancelAnimationFrame(animationFrameId);
+        }
+
+        function resetSimulation() {
+            pauseSimulation();
+            progress = 0;
+            document.getElementById('sim-status').innerText = "Бэлэн";
+            document.getElementById('sim-status').className = "text-green-400";
+            draw();
+        }
+
+        function animate() {
+            if (!isRunning) return;
+            progress += 0.5; // Хурд
+            if (progress > 100) {
+                progress = 100;
+                isRunning = false;
+                document.getElementById('sim-status').innerText = "Дууссан";
+                document.getElementById('sim-status').className = "text-blue-400";
+            }
+            draw();
+            if (isRunning) {
+                animationFrameId = requestAnimationFrame(animate);
+            }
+        }
+
+        // Элемент зурах туслах функцууд
+        function drawAtom(x, y, radius, color, label, textColor = "white") {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff22';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = textColor;
+            ctx.font = "bold 13px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, x, y);
+        }
+
+        function drawBond(x1, y1, x2, y2, color = "#64748b", width = 4, dashed = false) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            if (dashed) {
+                ctx.setLineDash([5, 5]);
+            } else {
+                ctx.setLineDash([]);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]); // Reset
+        }
+
+        function drawCurvedArrow(x1, y1, x2, y2, ctrlX, ctrlY) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, x2, y2);
+            ctx.strokeStyle = "#38bdf8"; // Цэнхэр өнгийн муруй сум (электроны шилжилт)
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Сумны толгой
+            const angle = Math.atan2(y2 - ctrlY, x2 - ctrlX);
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - 10 * Math.cos(angle - Math.PI / 6), y2 - 10 * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(x2 - 10 * Math.cos(angle + Math.PI / 6), y2 - 10 * Math.sin(angle + Math.PI / 6));
+            ctx.fillStyle = "#38bdf8";
+            ctx.fill();
+        }
+
+        // Үндсэн зурах функц
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width;
+            const h = canvas.height;
+
+            if (w === 0 || h === 0) return;
+
+            if (simType === 'SN2') {
+                // S_N2 Механизм зураглал: CH3Cl + OH- -> CH3OH + Cl-
+                const startX_Nu = 40; // OH довтолгооны эхлэл
+                const targetX_C = w / 2; // Төв Карбон
+                const startX_Lg = w - 80; // Хөөгдөх Cl-ийн эхлэл
+                
+                const centerY = h / 2;
+
+                // Прогрессоос хамааруулан координатыг тооцоолох
+                // 1. Нуклеофил (OH-) довтлох хөдөлгөөн (0% -оос 50% хүртэл)
+                let nuX = startX_Nu;
+                if (progress < 50) {
+                    nuX = startX_Nu + (targetX_C - 60 - startX_Nu) * (progress / 50);
+                } else {
+                    nuX = targetX_C - 60; // Байрлалдаа очсон
+                }
+
+                // 2. Явах бүлэг (Cl-) холдох хөдөлгөөн (50% -иас 100% хүртэл)
+                let lgX = targetX_C + 60;
+                if (progress > 50) {
+                    lgX = (targetX_C + 60) + (startX_Lg - (targetX_C + 60)) * ((progress - 50) / 50);
+                }
+
+                // Холбоосуудыг зурах
+                if (progress < 50) {
+                    // Хэвийн C-Cl холбоо
+                    drawBond(targetX_C, centerY, targetX_C + 60, centerY, "#ef4444", 4);
+                } else if (progress >= 50 && progress < 80) {
+                    // Шилжилтийн төлөв (Сул холбоосууд)
+                    drawBond(nuX, centerY, targetX_C, centerY, "#3b82f6", 2, true);
+                    drawBond(targetX_C, centerY, lgX, centerY, "#ef4444", 2, true);
+                } else {
+                    // Шинэ C-OH холбоо үүссэн, Cl тасарсан
+                    drawBond(nuX, centerY, targetX_C, centerY, "#10b981", 4);
+                }
+
+                // Нүүрстөрөгчийн устөрөгчийн холбоонуудыг зурах
+                // Тэвш хэлбэрийн өөрчлөлт (Холбооны ухралт)
+                let hY_offset = 40;
+                if (progress > 40 && progress < 60) hY_offset = 0; // Хавтгай шилжилтийн төлөв
+                else if (progress >= 60) hY_offset = -40; // Эргэсэн төлөв
+
+                drawBond(targetX_C, centerY, targetX_C - 10, centerY - hY_offset - 10, "#94a3b8", 3);
+                drawBond(targetX_C, centerY, targetX_C + 10, centerY + hY_offset + 15, "#94a3b8", 3);
+                drawAtom(targetX_C - 10, centerY - hY_offset - 10, 10, "#cbd5e1", "H", "#1e293b");
+                drawAtom(targetX_C + 10, centerY + hY_offset + 15, 10, "#cbd5e1", "H", "#1e293b");
+
+                // Атомуудыг зурах
+                // Төв Нүүрстөрөгч (C)
+                drawAtom(targetX_C, centerY, 24, "#475569", "C");
+
+                // Нуклеофил (OH-)
+                drawAtom(nuX, centerY, 20, "#10b981", "OH-");
+
+                // Гарах бүлэг (Cl)
+                let clColor = "#ef4444";
+                let clLabel = "Cl";
+                if (progress > 75) {
+                    clColor = "#f43f5e";
+                    clLabel = "Cl-";
+                }
+                drawAtom(lgX, centerY, 22, clColor, clLabel);
+
+                // Электроны шилжих муруй сумыг зөвхөн эхэнд нь харуулах
+                if (progress > 5 && progress < 45) {
+                    drawCurvedArrow(nuX + 15, centerY - 15, targetX_C - 15, centerY - 15, (nuX + targetX_C)/2, centerY - 40);
+                }
+
+            } else if (simType === 'AdE') {
+                // Ad_E Механизм зураглал: Этен (C=C) + H+ -> Карбокатион + Br- -> Бромэтан
+                const startY_E = 30; // Электрофил H+ эхлэх өндөр
+                const c1X = w / 2 - 50;
+                const c2X = w / 2 + 50;
+                const centerY = h / 2 + 10;
+
+                // 1. Алхам: H+ довтлон карбокатион үүсгэх (0% - 50%)
+                let hY = startY_E;
+                let hX = w / 2;
+                let doubleBondWidth = 6;
+                let c1_charge = "";
+                let brX = w - 50;
+                let brY = centerY + 40;
+
+                if (progress < 50) {
+                    hY = startY_E + (centerY - startY_E - 20) * (progress / 50);
+                } else {
+                    hY = centerY - 30;
+                    hX = c1X; // C1 дээр нэгдсэн гэж үзье
+                    doubleBondWidth = 2; // Дан холбоо болон суларсан
+                    c2_charge = "+"; // C2 карбокатион болов
+                }
+
+                // 2. Алхам: Br- довтлон нэгдэх (50% - 100%)
+                if (progress >= 50) {
+                    const ratio = (progress - 50) / 50;
+                    brX = (w - 50) + (c2X - (w - 50)) * ratio;
+                    brY = (centerY + 40) + (centerY - (centerY + 40)) * ratio;
+                }
+                if (progress >= 95) {
+                    c2_charge = ""; // Бүрэн саармагжсан
+                }
+
+                // C=C Давхар холбоо зурах
+                if (progress < 50) {
+                    // Дээд доод хоёр холбоо
+                    drawBond(c1X, centerY - 5, c2X, centerY - 5, "#3b82f6", 3);
+                    drawBond(c1X, centerY + 5, c2X, centerY + 5, "#3b82f6", 3);
+                } else {
+                    // Дан холбоо
+                    drawBond(c1X, centerY, c2X, centerY, "#3b82f6", 3);
+                }
+
+                // H+ -ийн холбоо үүсэх
+                if (progress >= 40) {
+                    drawBond(c1X, centerY, hX, hY, "#10b981", 3);
+                }
+
+                // Br- -ийн холбоо үүсэх
+                if (progress >= 85) {
+                    drawBond(c2X, centerY, brX, brY, "#ef4444", 3);
+                }
+
+                // Устөрөгч атомуудыг холбох (Этений бусад устөрөгчүүд)
+                drawBond(c1X, centerY, c1X - 30, centerY - 25, "#94a3b8", 2);
+                drawBond(c1X, centerY, c1X - 30, centerY + 25, "#94a3b8", 2);
+                drawAtom(c1X - 30, centerY - 25, 10, "#cbd5e1", "H", "#1e293b");
+                drawAtom(c1X - 30, centerY + 25, 10, "#cbd5e1", "H", "#1e293b");
+
+                drawBond(c2X, centerY, c2X + 30, centerY - 25, "#94a3b8", 2);
+                drawBond(c2X, centerY, c2X + 30, centerY + 25, "#94a3b8", 2);
+                drawAtom(c2X + 30, centerY - 25, 10, "#cbd5e1", "H", "#1e293b");
+                drawAtom(c2X + 30, centerY + 25, 10, "#cbd5e1", "H", "#1e293b");
+
+                // Хоёр Карбон
+                drawAtom(c1X, centerY, 20, "#475569", "C");
+                drawAtom(c2X, centerY, 20, "#475569", "C" + c2_charge);
+
+                // Довтолж буй H+
+                drawAtom(hX, hY, 14, "#10b981", "H+");
+
+                // Довтолж буй Br-
+                let brLabel = "Br-";
+                if (progress >= 95) brLabel = "Br";
+                drawAtom(brX, brY, 18, "#ef4444", brLabel);
+
+                // Давхар холбооноос устөрөгч рүү заасан сум (Электроны шилжилт)
+                if (progress > 5 && progress < 45) {
+                    drawCurvedArrow(w / 2, centerY - 10, hX, hY + 15, w / 2 - 30, centerY - 30);
+                }
+                
+                // Карбокатион руу Бром довтлох сум
+                if (progress > 50 && progress < 85) {
+                    drawCurvedArrow(brX - 10, brY - 10, c2X + 15, centerY + 15, (brX + c2X)/2, brY - 10);
+                }
+            }
+        }
+
+        // Ачаалахад бэлтгэх
+        window.onload = function() {
+            resizeCanvas();
+        }
+
+        // --- СОРИЛ ТЕСТИЙН ЛОГИК ---
+        function checkQuizAnswers() {
+            const answers = {
+                q1: "B",
+                q2: "C",
+                q3: "B",
+                q4: "A"
+            };
+
+            let score = 0;
+            const total = 4;
+
+            for (let i = 1; i <= total; i++) {
+                const radios = document.getElementsByName('q' + i);
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) {
+                        selectedValue = radio.value;
+                        break;
+                    }
+                }
+
+                if (selectedValue === answers['q' + i]) {
+                    score++;
+                }
+            }
+
+            const resultDiv = document.getElementById('quiz-result');
+            const scoreSpan = document.getElementById('quiz-score');
+            scoreSpan.innerText = score + " / " + total;
+            resultDiv.classList.remove('hidden');
+
+            // Үр дүнгээс хамаарч өнгө өөрчлөх
+            if (score === total) {
+                scoreSpan.className = "text-emerald-600 font-bold";
+            } else if (score >= 2) {
+                scoreSpan.className = "text-amber-500 font-bold";
+            } else {
+                scoreSpan.className = "text-red-500 font-bold";
+            }
+        }
+    </script>
+</body>
+</html>
